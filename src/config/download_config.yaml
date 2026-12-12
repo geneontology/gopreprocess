@@ -21,12 +21,14 @@ ALLIANCE_ORTHO:
     - https://stage.alliancegenome.org/api/downloads
   data_type: ORTHOLOGY-ALLIANCE
   file_extension: tsv.gz
+# RGD, HUMAN, and HUMAN_ISO are the providers' own files, not the GOEx/mirror
+# derivatives that go-site dataset metadata names for these datasets.
 RGD:
-  url: http://skyhook.berkeleybop.org/p2go-homology-upstream-file-generator/products/upstream_and_raw_data/rgd-src.gaf.gz
+  url: https://github.com/rat-genome-database/rgd-annotation-files/raw/master/gene_association.rgd.gz
 HUMAN:
-  url: http://skyhook.berkeleybop.org/p2go-homology-upstream-file-generator/products/upstream_and_raw_data/goa_human-src.gaf.gz
+  url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/HUMAN/goa_human.gaf.gz
 HUMAN_ISO:
-  url: http://skyhook.berkeleybop.org/p2go-homology-upstream-file-generator/products/upstream_and_raw_data/goa_human_isoform-src.gaf.gz
+  url: https://ftp.ebi.ac.uk/pub/databases/GO/goa/HUMAN/goa_human_isoform.gaf.gz
 MGI_XREF:
   url: https://www.informatics.jax.org/downloads/reports/HOM_MouseHumanSequence.rpt
 # drives the curation system - minerva outage causes this and happens weekly - Wednesday every other week

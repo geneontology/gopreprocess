@@ -87,12 +87,10 @@ config `url` as a fallback pin (see `resolve_url` in `src/utils/settings.py`):
   pinned to `snapshot.geneontology.org` — circular, and its copy ran ~2 months
   behind MGI's. go-site is a canonical GO *git repo*, so reading it is fine;
   reading a GO *serving site* is not.
-- `RGD`, `HUMAN`, `HUMAN_ISO` — read from `skyhook.berkeleybop.org` under this
-  repo's own Jenkins branch path. This is an **intra-run handoff**, not stale
-  circularity: the Jenkinsfile fetches these from canonical upstreams (EBI FTP,
-  the RGD GitHub repo) and rsyncs them to skyhook immediately before invoking
-  `make download_human` / `download_rat`. The branch name is hardcoded in the
-  URLs, so a **local** run reads whatever the last production run staged.
+- `RGD`, `HUMAN`, `HUMAN_ISO` — read directly from the canonical upstreams
+  (the RGD GitHub repo, EBI FTP). Until 2026-12 the Jenkins job fetched these
+  same URLs and relayed the files through `skyhook.berkeleybop.org`; nothing
+  here reads that host any more.
   Note these deliberately bypass go-site metadata, whose `source:` for
   `rgd.gaf` and `goa_human.gaf` now points at GOEx/mirror derivatives rather
   than the MOD/EBI originals this pipeline wants — that divergence is what #77
@@ -152,12 +150,13 @@ make convert_human convert_rat convert_p2g_annotations merge_gafs
 ```
 
 Compare against `https://mirror.geneontology.io/mgi-p2go-homology.gaf.gz` (the
-current live product) by `GO_REF` counts, then as sets. Two things make the
-comparison trustworthy and are worth preserving:
+current live product) by `GO_REF` counts, then as sets. Two things to allow
+for:
 
-- The human and rat inputs come from skyhook paths that the pipeline stages, so
-  a local run reads **the same bytes the last production run used** — the only
-  variables are what you changed.
+- The human and rat inputs are whatever EBI and RGD serve when you run, which
+  can differ from what the last production run read. Expect a small difference
+  from upstream change alone (about 1% of the orthology tuples over twelve
+  weeks, measured 2026-12-11) on top of whatever you changed.
 - Normalise before diffing. Annotation dates are the run date, so they always
   differ; and MGI renames gene symbols between GPI releases, which shows up as
   spurious "lost" annotations unless you blank columns 3 and 10 too.
